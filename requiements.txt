@@ -1,0 +1,10 @@
+  st.success(f"### Grade: {res['grade']}")
+                st.info(res['summary'])
+                
+                with st.expander("✨ View Optimized Code"):
+                    st.code(res.get('optimized_code'), language=lang.lower())
+                
+                pdf_bytes = create_pdf(res)
+                st.download_button("📥 Download PDF Report", data=bytes(pdf_bytes), file_name="Green_Audit.pdf")
+            except Exception as e:
+                st.error(f"Error: {e}")
