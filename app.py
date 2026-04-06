@@ -4,96 +4,58 @@ import json
 from fpdf import FPDF
 import datetime
 
-# --- 1. SETUP & AUTH ---
-# 2026 UPDATE: Ensure you have your key from AI Studio
-API_KEY = "AIzaSyDd--19fQVTZyOSWFmMGmcX1bLt7Lb49Ys"
-client = genai.Client(api_key=API_KEY)
+# 1. PAGE SETUP
+st.set_page_config(page_title="EcoLogic AI", page_icon="🌿", layout="wide")
 
-st.set_page_config(page_title="EcoLogic AI Pro", page_icon="🌿", layout="wide")
+# 2. HEADER
+st.title("🌿 EcoLogic AI Sustainability Auditor")
+st.markdown("### Professional Enterprise Edition")
 
-# --- 2. THE PDF ENGINE (Simplified for no errors) ---
-def create_pdf(data):
-    pdf = FPDF()
-    pdf.add_page()
-    pdf.set_font("helvetica", "B", 20)
-    pdf.set_text_color(30, 80, 30)
-    pdf.cell(0, 20, "EcoLogic Pro Sustainability Audit", ln=True, align='C')
-    
-    pdf.set_font("helvetica", "B", 14)
-    pdf.set_text_color(0, 0, 0)
-    pdf.cell(0, 10, f"Efficiency Grade: {data.get('grade', 'N/A')}", ln=True)
-    
-    pdf.set_font("helvetica", "", 12)
-    pdf.multi_cell(0, 10, f"Summary: {data.get('summary', 'No summary available.')}")
-    
-    pdf.ln(5)
-    pdf.set_font("helvetica", "B", 12)
-    pdf.cell(0, 10, "Optimization Tips:", ln=True)
-    
-    for item in data.get('findings', []):
-        pdf.set_font("helvetica", "B", 10)
-        pdf.cell(0, 8, f"- {item.get('issue', 'Point')}", ln=True)
-        pdf.set_font("helvetica", "", 10)
-        pdf.multi_cell(0, 6, f"Fix: {item.get('fix', 'N/A')}")
-        
-    # Return as bytes for Streamlit download
-    return pdf.output()
+# 3. THE KEY BOX (VISIBLE ON ALL DEVICES)
+api_key = st.text_input("🔑 STEP 1: Enter your Gemini API Key", type="password")
+st.caption("Get your free key at [aistudio.google.com](https://aistudio.google.com/)")
 
-# --- 3. THE UI ---
-st.title("🌿 EcoLogic AI: Enterprise Green Auditor")
-st.write("Professional Code Sustainability Suite (2026 Edition)")
+if not api_key:
+    st.info("👋 Welcome! Please paste your API Key above to unlock the AI Auditor.")
+    st.stop()
 
-col1, col2 = st.columns([1, 1], gap="large")
+# 4. APP LOGIC
+try:
+    client = genai.Client(api_key=api_key)
+except Exception as e:
+    st.error("Invalid API Key.")
+    st.stop()
+
+st.divider()
+col1, col2 = st.columns(2)
 
 with col1:
-    st.subheader("Source Code")
-    lang = st.selectbox("Language", ["Python", "JavaScript", "C++", "Java"])
-    code = st.text_area("Paste code to audit:", height=300)
-    run_btn = st.button("🚀 GENERATE PROFESSIONAL AUDIT")
+    st.subheader("📁 Source Code")
+    lang = st.selectbox("Select Language", ["Python", "JavaScript", "C++", "Java"])
+    user_code = st.text_area("Paste code here:", height=300)
+    run_btn = st.button("🚀 RUN GREEN AUDIT")
 
 with col2:
-    st.subheader("Audit Results")
-    if run_btn and code:
-        with st.spinner("Analyzing Carbon Impact..."):
+    st.subheader("📊 Results")
+    if run_btn and user_code:
+        with st.spinner("Analyzing..."):
             try:
-                # The Pro Prompt
-                prompt = (
-                    f"Perform a green audit on this {lang} code. "
-                    "Return ONLY JSON with these keys: "
-                    "'grade', 'summary', 'findings' (list of 'issue' and 'fix'), "
-                    "'optimized_code'. CODE: " + code
-                )
-                
-                # Using the 2026 Stable Model
-                response = client.models.generate_content(
-                    model='gemini-2.5-flash',
-                    contents=prompt
-                )
-                
-                # Parse logic
-                raw_text = response.text.strip()
-                if "```json" in raw_text:
-                    raw_text = raw_text.split("```json")[1].split("```")[0].strip()
-                
-                res = json.loads(raw_text)
-                
-                # Display results
-                st.success(f"### Grade: {res['grade']}")
-                st.info(res['summary'])
-                
-                with st.expander("✨ View Optimized Code"):
-                    st.code(res.get('optimized_code'), language=lang.lower())
-                
-                # PDF Download
-                pdf_bytes = create_pdf(res)
-                st.download_button(
-                    label="📥 Download PDF Certificate",
-                    data=bytes(pdf_bytes),
-                    file_name="EcoLogic_Audit.pdf",
-                    mime="application/pdf"
-                )
-                
-            except Exception as e:
-                st.error(f"Error: {e}")
-    else:
-        st.write("Results will appear here.")
+                prompt = f"Audit this {lang} code for energy efficiency. Return ONLY JSON with keys: 'grade', 'summary', 'optimized_code'. CODE: {user_code}"
+                response = client.models.generate_content(model='gemini-2.5-flash', contents=prompt)
+                raw = response.text.strip()
+                if "
+http://googleusercontent.com/immersive_entry_chip/0
+
+### Step 2: How to "Paste" it on GitHub:
+
+1.  Open your GitHub repository named `my-green-auditor`.
+2.  Click on the file named **`app.py`**.
+3.  Click the **Pencil Icon** ✏️ (it's near the top right of the code area) to start editing.
+4.  Click inside the code box, press **Ctrl + A** (to select everything), and hit **Delete**.
+5.  **Paste** the code you just copied from me.
+6.  Scroll to the bottom and click the **Green Button** that says **"Commit changes"**.
+
+### Step 3: Check your Website:
+Go to your `xxx.streamlit.app` link and refresh the page. You should now see the **"STEP 1: Enter your Gemini API Key"** box right at the top of the screen.
+
+**Can you see the code block above to copy it?**
